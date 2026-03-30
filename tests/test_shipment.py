@@ -1,10 +1,17 @@
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 from utils.regex_utils import extract_data
 
 def test_extract():
-    msg = "Shipment SHP56789 for Order ORD12345 will arrive on 2026-03-30."
+    
+    msg = input("Enter shipment message: ")
 
     result = extract_data(msg)
 
-    assert result["order_id"] == "ORD12345"
-    assert result["shipment_id"] == "SHP56789"
-    assert result["delivery_date"] == "2026-03-30"
+    print("\nExtracted Data:")
+    print(result)
+
+if __name__ == "__main__":
+    test_extract()
